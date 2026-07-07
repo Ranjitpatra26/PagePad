@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>PagePad</title>
+<link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="card">
+    <header class="card-header">
+      <div class="brand">
+        <span class="brand-mark">◐</span>
+        <span class="brand-name">PagePad</span>
+        <span id="site-chip" class="site-chip">—</span>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab" data-tab="tasks" role="tab" aria-selected="true">Tasks</button>
+        <button class="tab" data-tab="notes" role="tab" aria-selected="false">Notes</button>
+        <button class="tab" data-tab="colors" role="tab" aria-selected="false">Colors</button>
+        <button class="tab" data-tab="snap" role="tab" aria-selected="false">Snap</button>
+        <button class="tab" data-tab="design" role="tab" aria-selected="false">Design</button>
+        <button class="tab" data-tab="focus" role="tab" aria-selected="false">Focus</button>
+      </nav>
+    </header>
+
+    <main class="card-body">
+      <!-- TASKS -->
+      <section id="panel-tasks" class="panel" role="tabpanel">
+        <form id="task-form" class="entry-row">
+          <input id="task-input" type="text" placeholder="Add a task for this site" autocomplete="off" maxlength="200" />
+        </form>
+        <ul id="task-list" class="item-list"></ul>
+        <p id="task-empty" class="empty-state" hidden>Nothing on your plate for this site yet.</p>
+        <footer class="list-footer">
+          <span id="task-count">0 open</span>
+          <button id="clear-done" type="button" class="link-btn" hidden>Clear completed</button>
+        </footer>
+      </section>
+
+      <!-- NOTES -->
+      <section id="panel-notes" class="panel" hidden role="tabpanel">
+        <form id="note-form" class="entry-row">
+          <input id="note-input" type="text" placeholder="Jot a note about this page" autocomplete="off" maxlength="500" />
+        </form>
+        <ul id="note-list" class="item-list"></ul>
+        <p id="note-empty" class="empty-state" hidden>No notes yet for this site.</p>
+      </section>
+
+      <!-- COLORS -->
+      <section id="panel-colors" class="panel" hidden role="tabpanel">
+        <button id="pick-color" type="button" class="primary-btn">Pick a color from screen</button>
+        <p class="hint">Opens the system eyedropper — click anywhere, including this page's tab, to grab a hex code.</p>
+        <ul id="color-list" class="swatch-list"></ul>
+        <p id="color-empty" class="empty-state" hidden>No colors saved for this site yet.</p>
+      </section>
+
+      <!-- SNAP -->
+      <section id="panel-snap" class="panel" hidden role="tabpanel">
+        <button id="take-snap" type="button" class="primary-btn">Capture visible tab</button>
+        <p class="hint">Saves a PNG to your Downloads folder and keeps a thumbnail here.</p>
+        <ul id="snap-list" class="snap-grid"></ul>
+        <p id="snap-empty" class="empty-state" hidden>No screenshots saved for this site yet.</p>
+      </section>
+
+      <!-- DESIGN -->
+      <section id="panel-design" class="panel" hidden role="tabpanel">
+        <button id="pick-element" type="button" class="primary-btn">Pick an element</button>
+        <p class="hint">Click "Pick an element", then hover and click anything on the page. Press Esc to cancel.</p>
+        <ul id="design-list" class="item-list"></ul>
+        <p id="design-empty" class="empty-state" hidden>No elements grabbed for this site yet.</p>
+      </section>
+
+      <!-- FOCUS -->
+      <section id="panel-focus" class="panel" hidden role="tabpanel">
+        <div class="timer-display">
+          <span id="timer-mode">Focus</span>
+          <span id="timer-clock">25:00</span>
+        </div>
+        <div class="timer-controls">
+          <button id="timer-start" type="button" class="primary-btn">Start</button>
+          <button id="timer-reset" type="button" class="ghost-btn">Reset</button>
+        </div>
+        <div class="timer-settings">
+          <label>Focus <input id="focus-min" type="number" min="5" max="90" value="25" /> min</label>
+          <label>Break <input id="break-min" type="number" min="1" max="30" value="5" /> min</label>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
